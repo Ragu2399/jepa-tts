@@ -20,6 +20,7 @@
     <a href="#method">Method</a>
     <a href="#results">Results</a>
     <a href="#more">Demo and weights</a>
+    <a href="#train-encoder">Step by step</a>
   </nav>
 </header>
 
@@ -38,7 +39,7 @@
 </section>
 
 <section id="method">
-  <h2>How it works</h2>
+  <div class="h-row"><h2>How it works</h2><a href="#train-encoder">Watch each stage, step by step</a></div>
   <figure class="diagram">
     <div class="diagram-scroll" id="diagram" role="img" aria-label="Inference pipeline. A reference recording goes through the frozen JEPA encoder, which gives a voice vector, rhythm numbers and the reference alignment. The text bytes go through the text encoder and the duration predictor. Both feed the flow-matching generator, which runs 32 steps to make a mel spectrogram, and the Vocos vocoder turns it into a 24 kHz waveform."></div>
   </figure>
@@ -65,7 +66,7 @@
     </table>
     </div>
     <div class="results-side">
-      <p>An English voice carried into Hindi or Tamil scores 0.70 to 0.73 on a scale where the same speaker is about 0.95 and two different speakers about 0.58.</p>
+      <p>Generated speech is read by Whisper large-v3 as accurately as real recordings. An English voice carried into Hindi or Tamil scores 0.70 to 0.73 on a scale where the same speaker is about 0.95 and two different speakers about 0.58.</p>
       <p class="quiet">Mean of the last ten evaluations, 210k to 300k training steps.</p>
       <div class="actions" id="more">
         <a class="button" id="demo-button" href="#more">Try the live demo</a>
@@ -77,6 +78,24 @@
   </div>
 </section>
 
+<section class="flowsec" id="train-encoder">
+  <h2>Stage 1 training, step by step</h2>
+  <p>How the audio encoder learns what speech is, from audio and transcripts, before any speech is generated.</p>
+  <div class="flow" data-flow="stage1"></div>
+</section>
+
+<section class="flowsec" id="train-generator">
+  <h2>Stage 3 training, step by step</h2>
+  <p>How the generator learns to paint speech from text and a reference voice, with the frozen encoder as its guide.</p>
+  <div class="flow" data-flow="stage3"></div>
+</section>
+
+<section class="flowsec" id="inference">
+  <h2>Inference, step by step</h2>
+  <p>What happens between a visitor’s recording and the audio that comes back.</p>
+  <div class="flow" data-flow="inference"></div>
+</section>
+
 </main>
 
 <footer class="foot">
@@ -86,5 +105,6 @@
 
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script src="flows.js"></script>
 </body>
 </html>
