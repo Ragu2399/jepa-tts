@@ -1,0 +1,8 @@
+# Used only if the project has no requirements.txt of its own. Adjust to what the code imports.
+torch
+torchaudio
+numpy
+pyyaml
+soundfile
+vocos
+huggingface_hub

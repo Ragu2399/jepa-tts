@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JEPA-TTS: zero-shot speech across Indian languages</title>
+<meta name="description" content="JEPA-TTS is a zero-shot text-to-speech model trained from scratch. It reads raw text bytes, clones a voice from one short recording, and carries an English voice into Hindi and Tamil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Noto+Sans+Bengali:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Malayalam:wght@400;500&family=Noto+Sans+Tamil:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#top">JEPA-TTS</a>
+  <nav aria-label="Sections">
+    <a href="#top">Listen</a>
+    <a href="#method">Method</a>
+    <a href="#results">Results</a>
+    <a href="#more">Demo and weights</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <h1>One recording of your voice, speaking a language you never recorded</h1>
+  <p class="lede">A zero-shot text-to-speech model trained from scratch on about 650 hours of speech. It reads text as raw bytes, with no phonemes and no language tag, and takes the voice from one short recording.</p>
+  <p class="byline" id="byline"></p>
+
+  <div class="voices" aria-labelledby="voices-title">
+    <p class="voices-title" id="voices-title">One sentence in six languages, each in the voice of an English speaker</p>
+    <ol class="lines" id="hero-lines"></ol>
+    <p class="voices-foot">Unedited clips from the final checkpoint’s last evaluation. Marathi and Bengali were never in the training data.</p>
+  </div>
+</section>
+
+<section id="method">
+  <h2>How it works</h2>
+  <figure class="diagram">
+    <div class="diagram-scroll" id="diagram" role="img" aria-label="Inference pipeline. A reference recording goes through the frozen JEPA encoder, which gives a voice vector, rhythm numbers and the reference alignment. The text bytes go through the text encoder and the duration predictor. Both feed the flow-matching generator, which runs 32 steps to make a mel spectrogram, and the Vocos vocoder turns it into a 24 kHz waveform."></div>
+  </figure>
+  <ol class="stages">
+    <li><h3>Train the audio encoder</h3><p>A 19 M encoder learns from speech alone: a JEPA objective predicts hidden frames in latent space, a CTC head puts the words in the latent, and a contrastive style head separates voices.</p></li>
+    <li><h3>Align text to audio</h3><p>The frozen encoder lines every transcript up with its recording, byte by byte. Nothing is trained, and the generator never has to discover alignment.</p></li>
+    <li><h3>Train the generator</h3><p>A 128 M flow-matching transformer paints mel frames from text and a reference, while one middle layer must predict the frozen encoder’s latent (REPA).</p></li>
+  </ol>
+</section>
+
+<section id="results">
+  <h2>Results</h2>
+  <div class="results">
+    <div class="table-wrap">
+    <table class="scores">
+      <thead><tr><th scope="col">Zero-shot test</th><th scope="col">English</th><th scope="col">Hindi</th><th scope="col">Tamil</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Character error rate</th><td>0.009</td><td>0.056</td><td>0.133</td></tr>
+        <tr class="sub"><th scope="row">Same recogniser on real recordings</th><td>0.007</td><td>0.209</td><td>0.150</td></tr>
+        <tr><th scope="row">English voice: character error rate</th><td class="na">n/a</td><td>0.059</td><td>0.111</td></tr>
+        <tr><th scope="row">English voice: voice similarity</th><td class="na">n/a</td><td>0.73</td><td>0.70</td></tr>
+        <tr><th scope="row">Naturalness, UTMOS (1 to 5)</th><td>4.07</td><td>3.12</td><td>2.64</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="results-side">
+      <p>Generated speech is read by Whisper large-v3 as accurately as real recordings. An English voice carried into Hindi or Tamil scores 0.70 to 0.73 on a scale where the same speaker is about 0.95 and two different speakers about 0.58.</p>
+      <p class="quiet">Mean of the last ten evaluations, 210k to 300k training steps.</p>
+      <div class="actions" id="more">
+        <a class="button" id="demo-button" href="#more">Try the live demo</a>
+        <a class="button ghost" id="slides-button" href="slides/jepa-tts.pdf">Slides</a>
+        <a class="button ghost" id="weights-button" href="#more">Request the weights</a>
+      </div>
+      <p class="quiet" id="actions-note"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p id="foot-line">JEPA-TTS</p>
+  <p>Trained on <a href="https://www.openslr.org/141/">LibriTTS-R</a>, <a href="https://huggingface.co/datasets/ai4bharat/Rasa">Rasa</a> and <a href="https://huggingface.co/datasets/ai4bharat/indicvoices_r">IndicVoices-R</a>; reference clips come from their evaluation splits. Weights are shared for research on request, not for imitating anyone without consent.<span id="repo-line"></span></p>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
