@@ -64,7 +64,7 @@
     if (r[3]) lang.appendChild(el("span", "line-tag", r[3]));
     var text = el("p", "line-text", r[1]); text.lang = r[2];
     var plays = el("div", "line-plays");
-    plays.appendChild(clip("audio_free_text__" + r[0] + "_prompt.wav", "Their voice", "ref", "the English speaker's recording used for " + r[0]));
+    plays.appendChild(clip("audio_free_text__" + r[0] + "_prompt.wav", "Reference voice", "ref", "the English speaker's recording used for " + r[0]));
     plays.appendChild(clip("audio_free_text__" + r[0] + "_generated.wav", "In " + r[0], "gen", "the generated " + r[0] + " sentence"));
     li.appendChild(lang); li.appendChild(text); li.appendChild(plays);
     lines.appendChild(li);
