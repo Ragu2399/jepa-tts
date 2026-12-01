@@ -1,7 +1,7 @@
 // Fill these in before publishing. Nothing else in the site needs editing.
 window.SITE = {
-  author: "",        // e.g. "Your Name"
-  affiliation: "",   // e.g. "Your institute"
+  author: "Ragu B",   // e.g. "Your Name"
+  affiliation: "IIT Madras",
   email: "",         // address that receives weight requests
   github: "",        // e.g. "https://github.com/you/jepa-tts" (leave "" to hide the link)
   hfSpace: "",       // e.g. "https://you-jepa-tts.hf.space" (leave "" until the demo Space is up)

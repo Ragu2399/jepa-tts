@@ -288,3 +288,11 @@ section { max-width: var(--wide); padding-top: 2.2rem; }
 .controls .button { padding: .55rem 1rem; font-size: .92rem; }
 @media (max-width: 58rem) { .panel { grid-template-columns: 1fr; gap: 1.2rem; } }
 .flow .node.drop { opacity: .2; }
+
+/* ---- about and acknowledgements ---- */
+.ack { padding-top: 2.8rem; }
+.ack-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; border-top: 2px solid var(--ink); padding-top: 1.2rem; }
+.ack h2 { font-size: 1.35rem; margin-bottom: .6rem; }
+.ack p { max-width: var(--measure); margin-bottom: .6rem; }
+.ack-links { display: flex; gap: 1.4rem; font-weight: 500; }
+@media (max-width: 58rem) { .ack-grid { grid-template-columns: 1fr; gap: 1.6rem; } }
